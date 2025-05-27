@@ -4,7 +4,7 @@ import Try from "../components/Try";
 const Home = () => {
   return (
     <div>
-        Home
+        WHY Home
         <Try />
     </div>
   );

@@ -1,55 +1,119 @@
-# Skill Gap Analyzer – Frontend
+# 🚀 SkillLens – Skill Gap Analyzer (Frontend)
 
-Skill Gap Analyzer is a frontend web application that helps users analyze their current skills against different job roles and identify missing skills visually.
-
-This repository contains **only the frontend** of the project.  
-Backend integration will be added in future updates.
+SkillLens is a modern **Skill Gap Analysis web application** that helps users compare their existing skills with required job skills and visually identify **matched skills, missing skills, and overall skill fit**.
+This repository currently contains the **frontend implementation**. Backend integration will be added later.
 
 ---
 
 ## ✨ Features
 
-- Job role selection (Frontend, Backend, DevOps)
-- Displays matched and missing skills dynamically
-- Skill match percentage visualization
-- Interactive charts for skill distribution
-- Responsive and clean UI using Material UI
+* 📊 **Interactive Skill Analytics Dashboard**
+* 🎯 **Skill Match Percentage Visualization**
+* 🧠 **Matched vs Missing Skills Analysis**
+* 📁 **Resume Upload UI (Frontend only)**
+* 🔐 **Login UI (Authentication to be integrated later)**
+* 🎨 **Clean, responsive UI using Material UI**
+* ⚡ Built with **React (Create React App)**
 
 ---
 
 ## 🛠️ Tech Stack
 
-- React.js
-- Material UI (MUI)
-- Axios
-- Chart Library
+* **Frontend:** React.js (CRA)
+* **Styling:** Material UI (MUI)
+* **Charts & Visuals:** Custom React components
+* **State Management:** React Hooks
+* **API Handling:** Axios (mock/dummy data currently)
 
 ---
 
 ## 📂 Project Structure
 
+```text
 src/
-├── components/
-├── pages/
-├── services/
-├── data/
-├── App.js
-└── index.js
-
+├── components/          # Reusable UI components
+│   ├── Header.jsx
+│   ├── Navbar.jsx
+│   ├── SkillAnalyticsChart.jsx
+│   ├── SkillCard.jsx
+│   └── SkillMatchCircle.jsx
+│
+├── pages/               # Page-level components
+│   ├── Dashboard.jsx
+│   ├── Login.jsx
+│   └── UploadResume.jsx
+│
+├── services/            # API service layer (mocked)
+│   └── api.js
+│
+├── data/                # Dummy / static data
+│   └── dummyData.js
+│
+├── styles/              # Theme and styling configs
+│   └── theme.js
+│
+├── App.js               # Main app component
+└── index.js             # App entry point
+```
 
 ---
 
-## 🚀 Getting Started
+## 🚧 Project Status
+
+🔨 **Frontend: Completed (UI + Logic)**
+⏳ **Backend: Planned**
+
+Upcoming backend features:
+
+* Authentication (JWT)
+* Resume parsing
+* Skill extraction & comparison
+* Database integration
+
+---
+
+## ▶️ Getting Started
 
 ### Prerequisites
-- Node.js
-- npm
 
-### Run the project
+* Node.js (v16+ recommended)
+* npm or yarn
+
+### Installation
 
 ```bash
+git clone https://github.com/Vaishnavvii/SkillLens-Gap-Analyzer.git
+cd SkillLens-Gap-Analyzer
 npm install
-npm start
+```
 
-The application will run on:
-👉 http://localhost:3000
+### Run the App
+
+```bash
+npm start
+```
+
+The app will run at:
+👉 **[http://localhost:3000](http://localhost:3000)**
+
+---
+
+## 📌 Future Enhancements
+
+* Backend integration with Spring Boot / Node.js
+* Real resume parsing
+* Role-based skill recommendations
+* Authentication & authorization
+* Deployment (Netlify / Vercel)
+
+---
+
+## 👩‍💻 Author
+
+**Vaishnavi**
+🎓 B.Tech CSE (Cyber Security) | PG-DAC Student
+💻 Aspiring Java / Full Stack Developer
+
+---
+
+⭐ If you like this project, don’t forget to **star the repo**!

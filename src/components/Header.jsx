@@ -5,7 +5,7 @@ export default function Header() {
         <AppBar position="static">
             <Toolbar>
                 <Typography variant="h6">
-                    SkillLens - Skill Gap ANalyzer
+                    SkillLens - Skill Gap Analyzer
                 </Typography>
             </Toolbar>
         </AppBar>

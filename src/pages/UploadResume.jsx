@@ -1,9 +1,17 @@
 import { useState } from "react";
-import { Box, Button, Typography, Paper } from "@mui/material";
+import {
+  Box,
+  Button,
+  Typography,
+  Paper,
+  Chip,
+} from "@mui/material";
 import { uploadResume } from "../services/api";
 
 export default function UploadResume() {
   const [file, setFile] = useState(null);
+  const [skills, setSkills] = useState([]);
+  const [message, setMessage] = useState("");
 
   const handleFileChange = (event) => {
     setFile(event.target.files[0]);
@@ -16,11 +24,14 @@ export default function UploadResume() {
     }
 
     try {
-      const message = await uploadResume(file);
+      const response = await uploadResume(file);
 
-      alert(message);
+      setMessage(response.message);
+      setSkills(response.skills);
 
-      // Optional: Clear selected file after successful upload
+      alert(response.message);
+
+      // Clear selected file after upload
       setFile(null);
 
     } catch (error) {
@@ -33,18 +44,19 @@ export default function UploadResume() {
     <Box
       display="flex"
       justifyContent="center"
-      alignItems="center"
       mt={5}
     >
       <Paper
         elevation={3}
         sx={{
           p: 4,
-          width: 450,
-          textAlign: "center",
+          width: 500,
         }}
       >
-        <Typography variant="h5" mb={3}>
+        <Typography
+          variant="h5"
+          gutterBottom
+        >
           Upload Your Resume (PDF)
         </Typography>
 
@@ -64,7 +76,10 @@ export default function UploadResume() {
         </Button>
 
         {file && (
-          <Typography mt={2} color="primary">
+          <Typography
+            mt={2}
+            color="primary"
+          >
             Selected File: {file.name}
           </Typography>
         )}
@@ -78,6 +93,45 @@ export default function UploadResume() {
         >
           Upload Resume
         </Button>
+
+        {message && (
+          <Typography
+            mt={3}
+            color="success.main"
+            fontWeight="bold"
+          >
+            {message}
+          </Typography>
+        )}
+
+        {skills.length > 0 && (
+          <>
+            <Typography
+              variant="h6"
+              mt={3}
+              mb={2}
+            >
+              Extracted Skills
+            </Typography>
+
+            <Box
+              sx={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: 1,
+              }}
+            >
+              {skills.map((skill, index) => (
+                <Chip
+                  key={index}
+                  label={skill}
+                  color="primary"
+                  variant="outlined"
+                />
+              ))}
+            </Box>
+          </>
+        )}
       </Paper>
     </Box>
   );

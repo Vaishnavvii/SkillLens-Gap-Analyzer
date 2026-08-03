@@ -5,13 +5,23 @@ import {
   Typography,
   Paper,
   Chip,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
 } from "@mui/material";
 import { uploadResume } from "../services/api";
 
+const ROLES = [
+  "Frontend Developer",
+  "Backend Developer",
+  "DevOps Engineer",
+];
+
 export default function UploadResume() {
   const [file, setFile] = useState(null);
-  const [skills, setSkills] = useState([]);
-  const [message, setMessage] = useState("");
+  const [role, setRole] = useState("Backend Developer");
+  const [analysis, setAnalysis] = useState(null);
 
   const handleFileChange = (event) => {
     setFile(event.target.files[0]);
@@ -24,14 +34,14 @@ export default function UploadResume() {
     }
 
     try {
-      const response = await uploadResume(file);
+      const response = await uploadResume(file, role);
 
-      setMessage(response.message);
-      setSkills(response.skills);
+      console.log(response);
 
-      alert(response.message);
+      setAnalysis(response);
 
-      // Clear selected file after upload
+      alert("Resume uploaded and analyzed successfully!");
+
       setFile(null);
 
     } catch (error) {
@@ -41,24 +51,33 @@ export default function UploadResume() {
   };
 
   return (
-    <Box
-      display="flex"
-      justifyContent="center"
-      mt={5}
-    >
+    <Box display="flex" justifyContent="center" mt={5}>
       <Paper
         elevation={3}
         sx={{
           p: 4,
-          width: 500,
+          width: 550,
         }}
       >
-        <Typography
-          variant="h5"
-          gutterBottom
-        >
-          Upload Your Resume (PDF)
+        <Typography variant="h5" gutterBottom>
+          Upload Your Resume
         </Typography>
+
+        <FormControl fullWidth sx={{ mt: 2, mb: 3 }}>
+          <InputLabel>Target Role</InputLabel>
+
+          <Select
+            value={role}
+            label="Target Role"
+            onChange={(e) => setRole(e.target.value)}
+          >
+            {ROLES.map((item) => (
+              <MenuItem key={item} value={item}>
+                {item}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
 
         <Button
           variant="contained"
@@ -76,10 +95,7 @@ export default function UploadResume() {
         </Button>
 
         {file && (
-          <Typography
-            mt={2}
-            color="primary"
-          >
+          <Typography mt={2} color="primary">
             Selected File: {file.name}
           </Typography>
         )}
@@ -94,39 +110,48 @@ export default function UploadResume() {
           Upload Resume
         </Button>
 
-        {message && (
-          <Typography
-            mt={3}
-            color="success.main"
-            fontWeight="bold"
-          >
-            {message}
-          </Typography>
-        )}
-
-        {skills.length > 0 && (
+        {analysis && (
           <>
             <Typography
               variant="h6"
-              mt={3}
-              mb={2}
+              mt={4}
+              color="success.main"
             >
-              Extracted Skills
+              Skill Match: {analysis.matchPercentage}%
             </Typography>
 
-            <Box
-              sx={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: 1,
-              }}
+            <Typography
+              variant="h6"
+              mt={3}
+              mb={1}
             >
-              {skills.map((skill, index) => (
+              ✅ Matched Skills
+            </Typography>
+
+            <Box display="flex" flexWrap="wrap" gap={1}>
+              {analysis.matchedSkills.map((skill) => (
                 <Chip
-                  key={index}
+                  key={skill}
                   label={skill}
-                  color="primary"
-                  variant="outlined"
+                  color="success"
+                />
+              ))}
+            </Box>
+
+            <Typography
+              variant="h6"
+              mt={3}
+              mb={1}
+            >
+              ❌ Missing Skills
+            </Typography>
+
+            <Box display="flex" flexWrap="wrap" gap={1}>
+              {analysis.missingSkills.map((skill) => (
+                <Chip
+                  key={skill}
+                  label={skill}
+                  color="error"
                 />
               ))}
             </Box>

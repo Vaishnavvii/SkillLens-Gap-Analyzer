@@ -28,11 +28,12 @@ export const fetchSkillGap = async (role) => {
 };
 
 // Upload Resume
-export const uploadResume = async (file) => {
+export const uploadResume = async (file, role) => {
 
   const formData = new FormData();
 
   formData.append("file", file);
+  formData.append("role", role.toLowerCase().split(" ")[0]);
 
   const response = await api.post(
     "/resume/upload",
@@ -46,5 +47,4 @@ export const uploadResume = async (file) => {
 
   return response.data;
 };
-
 export default api;

@@ -11,15 +11,13 @@ import {
   MenuItem,
 } from "@mui/material";
 import { uploadResume } from "../services/api";
+import { useNavigate } from "react-router-dom";
 
-const ROLES = [
-  "Frontend Developer",
-  "Backend Developer",
-  "DevOps Engineer",
-];
+const ROLES = ["Frontend Developer", "Backend Developer", "DevOps Engineer"];
 
 export default function UploadResume() {
   const [file, setFile] = useState(null);
+  const navigate = useNavigate();
   const [role, setRole] = useState("Backend Developer");
   const [analysis, setAnalysis] = useState(null);
 
@@ -38,12 +36,26 @@ export default function UploadResume() {
 
       console.log(response);
 
+      localStorage.setItem("skillAnalysis", JSON.stringify(response));
+
+      // Save selected role
+      localStorage.setItem("selectedRole", role);
+
+      localStorage.setItem("resumeName", file.name);
+
+      localStorage.setItem("uploadTime", new Date().toLocaleString());
+
+      console.log("Resume Name:", localStorage.getItem("resumeName"));
+console.log("Role:", localStorage.getItem("selectedRole"));
+console.log("Upload Time:", localStorage.getItem("uploadTime"));
+
       setAnalysis(response);
 
       alert("Resume uploaded and analyzed successfully!");
 
       setFile(null);
 
+      navigate("/dashboard");
     } catch (error) {
       console.error(error);
       alert("Upload Failed!");
@@ -79,19 +91,9 @@ export default function UploadResume() {
           </Select>
         </FormControl>
 
-        <Button
-          variant="contained"
-          component="label"
-          fullWidth
-        >
+        <Button variant="contained" component="label" fullWidth>
           Choose Resume
-
-          <input
-            type="file"
-            hidden
-            accept=".pdf"
-            onChange={handleFileChange}
-          />
+          <input type="file" hidden accept=".pdf" onChange={handleFileChange} />
         </Button>
 
         {file && (
@@ -112,47 +114,27 @@ export default function UploadResume() {
 
         {analysis && (
           <>
-            <Typography
-              variant="h6"
-              mt={4}
-              color="success.main"
-            >
+            <Typography variant="h6" mt={4} color="success.main">
               Skill Match: {analysis.matchPercentage}%
             </Typography>
 
-            <Typography
-              variant="h6"
-              mt={3}
-              mb={1}
-            >
+            <Typography variant="h6" mt={3} mb={1}>
               ✅ Matched Skills
             </Typography>
 
             <Box display="flex" flexWrap="wrap" gap={1}>
               {analysis.matchedSkills.map((skill) => (
-                <Chip
-                  key={skill}
-                  label={skill}
-                  color="success"
-                />
+                <Chip key={skill} label={skill} color="success" />
               ))}
             </Box>
 
-            <Typography
-              variant="h6"
-              mt={3}
-              mb={1}
-            >
+            <Typography variant="h6" mt={3} mb={1}>
               ❌ Missing Skills
             </Typography>
 
             <Box display="flex" flexWrap="wrap" gap={1}>
               {analysis.missingSkills.map((skill) => (
-                <Chip
-                  key={skill}
-                  label={skill}
-                  color="error"
-                />
+                <Chip key={skill} label={skill} color="error" />
               ))}
             </Box>
           </>

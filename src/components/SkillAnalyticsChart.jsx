@@ -8,8 +8,7 @@ import {
 } from "recharts";
 import { Box, Typography } from "@mui/material";
 
-const COLORS = ["#22c55e", "#ef4444"]; // green & red
-
+const COLORS = ["#E0F2FE", "#FCD34D"];
 export default function SkillAnalyticsChart({ matched, missing }) {
   const data = [
     { name: "Matched Skills", value: matched },

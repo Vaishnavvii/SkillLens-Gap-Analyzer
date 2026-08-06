@@ -14,6 +14,10 @@ import {
 
 import SkillMatchCircle from "../components/SkillMatchCircle";
 import SkillAnalyticsChart from "../components/SkillAnalyticsChart";
+import DescriptionIcon from "@mui/icons-material/Description";
+import WorkIcon from "@mui/icons-material/Work";
+import InsightsIcon from "@mui/icons-material/Insights";
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 
 const ROLES = ["Frontend Developer", "Backend Developer", "DevOps Engineer"];
 
@@ -31,8 +35,7 @@ export default function Dashboard() {
   const [error, setError] = useState("");
 
   const totalSkills =
-  skillData.matchedSkills.length +
-  skillData.missingSkills.length;
+    skillData.matchedSkills.length + skillData.missingSkills.length;
 
   /* ---------- FETCH DATA ---------- */
   useEffect(() => {
@@ -109,7 +112,8 @@ export default function Dashboard() {
         sx={{
           minHeight: "100vh",
           p: { xs: 2, md: 4 },
-          background: "linear-gradient(135deg, #f8fafc, #eef2ff)",
+          background:
+            "linear-gradient(135deg, #EEF4FF 0%, #F5F9FF 50%, #FFFFFF 100%)",
         }}
       >
         <Paper
@@ -118,16 +122,39 @@ export default function Dashboard() {
             maxWidth: 1200,
             mx: "auto",
             p: { xs: 3, md: 5 },
-            borderRadius: 4,
+
+            borderRadius: "24px",
+
+            background: "#ffffff",
+
+            boxShadow: "0 15px 40px rgba(0,0,0,0.08)",
+
+            border: "1px solid #E5E7EB",
           }}
         >
           {/* ---------- HEADER ---------- */}
-          <Typography variant="h4" fontWeight={700} gutterBottom>
-            Skill Gap Dashboard
+          <Typography
+            variant="h3"
+            fontWeight={800}
+            gutterBottom
+            sx={{
+              background: "linear-gradient(90deg, #4F46E5, #06B6D4)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+            }}
+          >
+            SkillLens Dashboard
           </Typography>
 
-          <Typography color="text.secondary" mb={4}>
-            Analyze your skills and identify gaps for your target role
+          <Typography
+            color="text.secondary"
+            mb={4}
+            sx={{
+              fontSize: "17px",
+            }}
+          >
+            Upload your resume, analyze your skills, and discover the
+            technologies you need to learn.
           </Typography>
 
           <Paper
@@ -135,8 +162,14 @@ export default function Dashboard() {
             sx={{
               p: 3,
               mb: 4,
-              borderRadius: 3,
-              backgroundColor: "#f8fafc",
+
+              borderRadius: "18px",
+
+              background: "linear-gradient(135deg,#FFFFFF,#F8FBFF)",
+
+              border: "1px solid #E3E8F5",
+
+              boxShadow: "0 8px 20px rgba(0,0,0,0.05)",
             }}
           >
             <Typography variant="h6" gutterBottom>
@@ -147,21 +180,84 @@ export default function Dashboard() {
               Latest uploaded resume analysis
             </Typography>
 
-            <Typography>
-              <strong>📄 Resume:</strong> {resumeName}
-            </Typography>
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: {
+                  xs: "1fr",
+                  md: "1fr 1fr",
+                },
+                gap: 2,
+                mt: 3,
+              }}
+            >
+              <Paper
+                elevation={0}
+                sx={{
+                  p: 2,
+                  borderRadius: 3,
+                  background: "#F8FAFC",
+                }}
+              >
+                <DescriptionIcon color="primary" />
+                <Typography variant="body2" color="text.secondary">
+                  Resume
+                </Typography>
 
-            <Typography>
-              <strong>🎯 Target Role:</strong> {role}
-            </Typography>
+                <Typography fontWeight="bold">{resumeName}</Typography>
+              </Paper>
 
-            <Typography>
-  <strong>📊 Total Skills:</strong> {totalSkills}
-</Typography>
+              <Paper
+                elevation={0}
+                sx={{
+                  p: 2,
+                  borderRadius: 3,
+                  background: "#F8FAFC",
+                }}
+              >
+                <WorkIcon color="primary" />
 
-            <Typography>
-              <strong>📅 Uploaded On:</strong> {uploadTime}
-            </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  Target Role
+                </Typography>
+
+                <Typography fontWeight="bold">{role}</Typography>
+              </Paper>
+
+              <Paper
+                elevation={0}
+                sx={{
+                  p: 2,
+                  borderRadius: 3,
+                  background: "#F8FAFC",
+                }}
+              >
+                <InsightsIcon color="primary" />
+
+                <Typography variant="body2" color="text.secondary">
+                  Total Skills
+                </Typography>
+
+                <Typography fontWeight="bold">{totalSkills}</Typography>
+              </Paper>
+
+              <Paper
+                elevation={0}
+                sx={{
+                  p: 2,
+                  borderRadius: 3,
+                  background: "#F8FAFC",
+                }}
+              >
+                <CalendarMonthIcon color="primary" />
+
+                <Typography variant="body2" color="text.secondary">
+                  Uploaded On
+                </Typography>
+
+                <Typography fontWeight="bold">{uploadTime}</Typography>
+              </Paper>
+            </Box>
           </Paper>
 
           {/* ---------- ROLE SELECTOR ---------- */}
@@ -198,12 +294,17 @@ export default function Dashboard() {
                 elevation={2}
                 sx={{
                   p: 4,
-                  borderRadius: 4,
+                  borderRadius: "20px",
                   textAlign: "center",
-                  background: "linear-gradient(135deg, #ecfeff, #eef2ff)",
+
+                  background: "linear-gradient(135deg, #334155, #475569)",
+
+                  color: "#fff",
+
+                  boxShadow: "0 12px 30px rgba(99,102,241,0.35)",
                 }}
               >
-                <Typography variant="h6" fontWeight={600} mb={3}>
+                <Typography variant="h6" fontWeight={600} mb={3} color="white">
                   Skill Match
                 </Typography>
 
@@ -213,7 +314,9 @@ export default function Dashboard() {
                   variant="h5"
                   fontWeight="bold"
                   mt={2}
-                  color="primary"
+                  sx={{
+                    color: "#ffffff",
+                  }}
                 >
                   {skillData.matchPercentage}% Match
                 </Typography>
@@ -224,12 +327,16 @@ export default function Dashboard() {
                 elevation={2}
                 sx={{
                   p: 4,
-                  borderRadius: 4,
+                  borderRadius: "20px",
                   textAlign: "center",
-                  background: "linear-gradient(135deg, #f0fdf4, #ecfeff)",
+
+background: "linear-gradient(135deg, #334155, #475569)",
+                  color: "#ffffff",
+
+                  boxShadow: "0 12px 30px rgba(14,165,233,0.35)",
                 }}
               >
-                <Typography variant="h6" fontWeight={600} mb={3}>
+                <Typography variant="h6" fontWeight={600} mb={3} color="white">
                   Skill Distribution
                 </Typography>
 
@@ -284,11 +391,26 @@ function SkillSection({ title, skills, color }) {
               <Chip
                 key={skill}
                 label={skill}
-                color={color}
                 sx={{
-                  fontWeight: 500,
-                  borderRadius: 2,
-                  px: 1,
+                  fontWeight: 600,
+                  borderRadius: "12px",
+                  px: 1.2,
+                  py: 0.5,
+                  fontSize: "14px",
+
+                  backgroundColor: color === "success" ? "#DCFCE7" : "#FEE2E2",
+
+                  color: color === "success" ? "#15803D" : "#DC2626",
+
+                  border:
+                    color === "success"
+                      ? "1px solid #BBF7D0"
+                      : "1px solid #FECACA",
+
+                  "&:hover": {
+                    transform: "scale(1.05)",
+                    transition: "0.2s",
+                  },
                 }}
               />
             ))

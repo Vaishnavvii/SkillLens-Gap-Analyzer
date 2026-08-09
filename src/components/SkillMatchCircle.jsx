@@ -32,13 +32,13 @@ export default function SkillMatchCircle({ percentage }) {
           cx="90"
           cy="90"
           r="80"
-          stroke="#22c55e"
+          stroke="#EC4899"
           strokeWidth="12"
           fill="none"
           strokeDasharray={2 * Math.PI * 80}
           strokeDashoffset={useTransform(
             progress,
-            (v) => 2 * Math.PI * 80 * (1 - v / 100)
+            (v) => 2 * Math.PI * 80 * (1 - v / 100),
           )}
           strokeLinecap="round"
         />

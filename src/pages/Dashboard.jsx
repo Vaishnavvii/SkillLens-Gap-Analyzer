@@ -76,7 +76,7 @@ export default function Dashboard() {
           background: "linear-gradient(135deg, #f8fafc, #eef2ff)",
         }}
       >
-        <CircularProgress />
+        <CircularProgress sx={{ color: "#EC4899" }} />{" "}
         <Typography variant="h6" color="text.secondary">
           Analyzing your resume...
         </Typography>
@@ -113,7 +113,7 @@ export default function Dashboard() {
           minHeight: "100vh",
           p: { xs: 2, md: 4 },
           background:
-            "linear-gradient(135deg, #EEF4FF 0%, #F5F9FF 50%, #FFFFFF 100%)",
+            "linear-gradient(135deg, #FFF1F7 0%, #FFF8FB 50%, #FFFFFF 100%)",
         }}
       >
         <Paper
@@ -138,7 +138,7 @@ export default function Dashboard() {
             fontWeight={800}
             gutterBottom
             sx={{
-              background: "linear-gradient(90deg, #4F46E5, #06B6D4)",
+              background: "linear-gradient(90deg, #E11D48, #EC4899)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
             }}
@@ -165,7 +165,7 @@ export default function Dashboard() {
 
               borderRadius: "18px",
 
-              background: "linear-gradient(135deg,#FFFFFF,#F8FBFF)",
+              background: "linear-gradient(135deg,#FFFFFF,#FFF7FA)",
 
               border: "1px solid #E3E8F5",
 
@@ -196,14 +196,13 @@ export default function Dashboard() {
                 sx={{
                   p: 2,
                   borderRadius: 3,
-                  background: "#F8FAFC",
+                  background: "#FFF7FA",
                 }}
               >
-                <DescriptionIcon color="primary" />
+                <DescriptionIcon sx={{ color: "#E11D48" }} />{" "}
                 <Typography variant="body2" color="text.secondary">
                   Resume
                 </Typography>
-
                 <Typography fontWeight="bold">{resumeName}</Typography>
               </Paper>
 
@@ -212,11 +211,10 @@ export default function Dashboard() {
                 sx={{
                   p: 2,
                   borderRadius: 3,
-                  background: "#F8FAFC",
+                  background: "#FFF7FA",
                 }}
               >
-                <WorkIcon color="primary" />
-
+                <WorkIcon sx={{ color: "#EC4899" }} />
                 <Typography variant="body2" color="text.secondary">
                   Target Role
                 </Typography>
@@ -229,11 +227,10 @@ export default function Dashboard() {
                 sx={{
                   p: 2,
                   borderRadius: 3,
-                  background: "#F8FAFC",
+                  background: "#FFF7FA",
                 }}
               >
-                <InsightsIcon color="primary" />
-
+                <InsightsIcon sx={{ color: "#DB2777" }} />
                 <Typography variant="body2" color="text.secondary">
                   Total Skills
                 </Typography>
@@ -246,11 +243,10 @@ export default function Dashboard() {
                 sx={{
                   p: 2,
                   borderRadius: 3,
-                  background: "#F8FAFC",
+                  background: "#FFF7FA",
                 }}
               >
-                <CalendarMonthIcon color="primary" />
-
+                <CalendarMonthIcon sx={{ color: "#BE185D" }} />
                 <Typography variant="body2" color="text.secondary">
                   Uploaded On
                 </Typography>
@@ -261,7 +257,23 @@ export default function Dashboard() {
           </Paper>
 
           {/* ---------- ROLE SELECTOR ---------- */}
-          <FormControl sx={{ minWidth: 280, mb: 5 }}>
+          <FormControl
+            sx={{
+              minWidth: 280,
+              mb: 5,
+              "& .MuiOutlinedInput-root": {
+                borderRadius: "12px",
+                backgroundColor: "#FFF7FA",
+                "& fieldset": {
+                  borderColor: "#F9A8D4",
+                },
+                "&:hover fieldset": {
+                  borderColor: "#EC4899",
+                },
+              },
+            }}
+          >
+            {" "}
             <Select value={role} displayEmpty disabled>
               {ROLES.map((item) => (
                 <MenuItem key={item} value={item}>
@@ -301,7 +313,7 @@ export default function Dashboard() {
 
                   color: "#fff",
 
-                  boxShadow: "0 12px 30px rgba(99,102,241,0.35)",
+                  boxShadow: "0 12px 30px rgba(225,29,72,0.72)",
                 }}
               >
                 <Typography variant="h6" fontWeight={600} mb={3} color="white">
@@ -330,10 +342,10 @@ export default function Dashboard() {
                   borderRadius: "20px",
                   textAlign: "center",
 
-background: "linear-gradient(135deg, #334155, #475569)",
+                  background: "linear-gradient(135deg, #334155, #475569)",
                   color: "#ffffff",
 
-                  boxShadow: "0 12px 30px rgba(14,165,233,0.35)",
+                  boxShadow: "0 12px 30px rgba(236,72,153,0.22)",
                 }}
               >
                 <Typography variant="h6" fontWeight={600} mb={3} color="white">
@@ -398,14 +410,14 @@ function SkillSection({ title, skills, color }) {
                   py: 0.5,
                   fontSize: "14px",
 
-                  backgroundColor: color === "success" ? "#DCFCE7" : "#FEE2E2",
+                  backgroundColor: color === "success" ? "#FCE7F3" : "#FEE1F2",
 
-                  color: color === "success" ? "#15803D" : "#DC2626",
+                  color: color === "success" ? "#BE185D" : "#9F1239",
 
                   border:
                     color === "success"
-                      ? "1px solid #BBF7D0"
-                      : "1px solid #FECACA",
+                      ? "1px solid #F9A8D4"
+                      : "1px solid #FECDD3",
 
                   "&:hover": {
                     transform: "scale(1.05)",

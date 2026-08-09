@@ -8,7 +8,7 @@ import {
 } from "recharts";
 import { Box, Typography } from "@mui/material";
 
-const COLORS = ["#E0F2FE", "#FCD34D"];
+const COLORS = ["#EC4899", "#FDA4AF"];
 export default function SkillAnalyticsChart({ matched, missing }) {
   const data = [
     { name: "Matched Skills", value: matched },
@@ -20,9 +20,7 @@ export default function SkillAnalyticsChart({ matched, missing }) {
       <Typography
         variant="h6"
         sx={{ mb: 2, fontWeight: 600, textAlign: "center" }}
-      >
-        
-      </Typography>
+      ></Typography>
 
       <ResponsiveContainer>
         <PieChart>

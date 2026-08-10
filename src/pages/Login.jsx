@@ -11,6 +11,11 @@ export default function Login() {
   const navigate = useNavigate();
 
   const handleLogin = async () => {
+    if(!email.trimEnd() || !password.trimEnd()) {
+      alert("Please enter you email and password.");
+      return;
+    }
+
     try {
       const response = await axios.post(
         "http://localhost:8080/api/auth/login",
@@ -19,6 +24,8 @@ export default function Login() {
           password,
         },
       );
+
+      console.log("LOGIN RESPONSE:", response.data);
 
       // Save JWT Token
       localStorage.setItem("token", response.data.token);

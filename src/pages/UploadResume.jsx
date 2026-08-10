@@ -17,17 +17,33 @@ const ROLES = ["Frontend Developer", "Backend Developer", "DevOps Engineer"];
 
 export default function UploadResume() {
   const [file, setFile] = useState(null);
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const [role, setRole] = useState("Backend Developer");
   const [analysis, setAnalysis] = useState(null);
 
   const handleFileChange = (event) => {
     setFile(event.target.files[0]);
+
+    event.target.value = "";
   };
 
   const handleUpload = async () => {
+    setLoading(true);
     if (!file) {
       alert("Please select a PDF file.");
+      return;
+    }
+
+    if (file.type !== "application/pdf") {
+      alert("Only pdf files are allowed.");
+      setFile(null);
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert("Resume file size must be less than 5 MB.");
+      setFile(null);
       return;
     }
 
@@ -58,7 +74,14 @@ export default function UploadResume() {
       navigate("/dashboard");
     } catch (error) {
       console.error(error);
-      alert("Upload Failed!");
+
+      if (error.response) {
+        alert(error.response.data || "Upload Failed!");
+      } else {
+        alert("Unable to connect to the server.");
+      }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -230,6 +253,7 @@ export default function UploadResume() {
             },
           }}
           onClick={handleUpload}
+          disabled={loading}
         >
           Upload Resume
         </Button>
